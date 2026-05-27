@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Django Task Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        .task-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+        .completed { text-decoration: line-through; color: gray; }
+        input[type="text"] { width: 70%; padding: 8px; }
+        button { padding: 8px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>My Task List</h2>
+
+    <form method="POST" style="margin-bottom: 20px;">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter a new task..." required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <div>
+        {% for task in tasks %}
+            <div class="task-item">
+                <span class="{% if task.is_completed %}completed{% endif %}">
+                    {{ task.title }}
+                </span>
+                <a href="{% url 'toggle_task' task.id %}">
+                    <button>{% if task.is_completed %}Undo{% else %}Complete{% endif %}</button>
+                </a>
+            </div>
+        {% empty %}
+            <p>No tasks yet! Add one above.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
